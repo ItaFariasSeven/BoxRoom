@@ -98,16 +98,16 @@ export default function BarChartProduct({ itens = [] }) {
 
         // Mantém a sua lógica do MutationObserver para o Tema Claro/Escuro
         const observador = new MutationObserver(() => {
-            // Força a recriação forçando a variável ultimaCorTexto a null
-            ultimaCorTexto = null; 
             desenharGrafico();
         });
 
-        observador.observe(document.documentElement, {
+        const configObserver = {
             attributes: true,
-            attributeFilter: ['class', 'style', 'data-theme'],
-            subtree: true
-        });
+            attributeFilter: ['class', 'style', 'data-theme']
+        };
+
+        observador.observe(document.documentElement, configObserver);
+        observador.observe(document.body, configObserver);
 
         return () => {
             observador.disconnect();
@@ -116,7 +116,7 @@ export default function BarChartProduct({ itens = [] }) {
                 chartInstance.current = null;
             }
         };
-    }, [itensFiltrados.length, categoriaSelecionada]); // Recalcula se o filtro mudar
+    }, [itens, categoriaSelecionada]); // Recalcula se o filtro mudar
 
     // Largura dinâmica: garante o scroll horizontal se tiver muitos produtos
     const larguraDinamica = Math.max(labels.length * 60, 500);
