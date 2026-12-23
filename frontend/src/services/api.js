@@ -432,3 +432,33 @@ export async function loginComGoogle(credential) {
     if (!response.ok) throw new Error('Erro ao autenticar com o Google.');
     return response.json();
 }
+
+
+export const carregarMaryIA = () => {
+    return apiFetch("/api/ia/chat/");
+};
+
+export const enviarMensagemMary = (mensagem) => {
+    return apiFetch("/api/ia/chat/", {
+        method: "POST",
+        body: JSON.stringify({ mensagem })
+    });
+};
+
+export const limparChatMary = () => {
+    return apiFetch("/api/ia/chat/", {
+        method: "DELETE"
+    });
+};
+
+export const alternarItemLista = (itemListaId) => {
+    return apiFetch(`/api/ia/lista/item/${itemListaId}/toggle/`, {
+        method: "PATCH"
+    });
+};
+
+export const concluirListaCompras = (listaId) => {
+    return apiFetch(`/api/ia/lista/${listaId}/concluir/`, {
+        method: "POST"
+    });
+};
